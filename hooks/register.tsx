@@ -19,13 +19,26 @@ type Act =
   | { kind: 'compact' }
   | { kind: 'rage'; text: string }
 
+// 4 × 3 cards map onto the keyboard's own 4 × 3 block: QWER / ASDF / ZXCV.
+const HOTKEYS = ['q', 'w', 'e', 'r', 'a', 's', 'd', 'f', 'z', 'x', 'c', 'v'] as const
+
+const HINT: Record<Act['kind'], string> = {
+  send: '⚡ 直接送出',
+  fill: '✎ 填入，可補充',
+  hold: '⏻ 開關',
+  go: '▶ 送出＋解除討論',
+  xhigh: '⏻ 開關',
+  compact: '⚡ 立即壓縮',
+  rage: '⚡ 直接送出',
+}
+
 const SIGNALS: readonly { label: string; act: Act }[] = [
   { label: '先討論，不要動程式碼', act: { kind: 'hold' } },
   { label: '按你建議執行', act: { kind: 'go' } },
   { label: '換個提示詞試試', act: { kind: 'fill', text: '換個做法試試：' } },
   { label: '開八個 subagent', act: { kind: 'fill', text: '開八個 subagent 平行處理：' } },
   { label: '全部用 xHigh！', act: { kind: 'xhigh' } },
-  { label: '冒煙測試沒過', act: { kind: 'send', text: '冒煙測試沒過。先找出原因再修，修完重跑測試，把結果給我看。' } },
+  { label: '冒煙測試沒過', act: { kind: 'fill', text: '冒煙測試沒過。先找出原因再修，修完重跑測試，把結果給我看。錯誤訊息：' } },
   { label: '我靠你怎麼又忘了？', act: { kind: 'send', text: '你怎麼又忘了？回頭重讀這個對話裡我交代過的規則與決定，列出你漏掉的，然後照做。' } },
   { label: '給我重做！！', act: { kind: 'send', text: '給我重做！！整個重來，換個做法。' } },
   { label: '你寫的這是啥？？', act: { kind: 'send', text: '你寫的這是啥？？用白話解釋你剛剛做了什麼、為什麼這樣做。' } },
@@ -48,6 +61,11 @@ const card = (i: number) => {
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({ name: 'signals', description: 'Vibe Coding 戰術手勢列：on / off' })
+    // Shown / open are remembered across sessions; the switches are not (each session starts clean).
+    const shown = await $.store.get('isShown')
+    const open = await $.store.get('isOpen')
+    if (typeof shown === 'boolean') await update($, isShown, () => shown)
+    if (typeof open === 'boolean') await update($, isOpen, () => open)
     $.ui.status(statusText(await read($, isHolding), await read($, isXHigh)))
     return next(e)
   })
@@ -56,6 +74,7 @@ export const register: Register = on => {
     const arg = String((e as { args?: string }).args ?? '').trim().toLowerCase()
     const now = arg === 'on' ? true : arg === 'off' ? false : !(await read($, isShown))
     await update($, isShown, () => now)
+    await $.store.set('isShown', now)
     return { text: now ? 'Vibe Coding Tactical Hand Signals：已顯示。' : 'Vibe Coding Tactical Hand Signals：已收起（/signals on 叫回來）。' }
   })
 
@@ -82,9 +101,23 @@ export const register: Register = on => {
     const holding = await read($, isHolding)
     const xhigh = await read($, isXHigh)
 
+    // Text the person already typed is kept: a sent line carries it along, a filled line goes in front of it.
+    const sendWithDraft = async (text: string) => {
+      const draft = (await $.prompt.read()).text.trim()
+      if (draft !== '') await $.prompt.fill({ text: '', mode: 'replace' })
+      return $.prompt.submit({ text: draft === '' ? text : `${text}\n\n${draft}` })
+    }
+
     const press = async (act: Act) => {
-      if (act.kind === 'send') return $.prompt.submit({ text: act.text })
-      if (act.kind === 'fill') return $.prompt.fill({ text: act.text, mode: 'replace' })
+      if (act.kind === 'send') return sendWithDraft(act.text)
+      if (act.kind === 'fill') {
+        const draft = (await $.prompt.read()).text
+        const text = draft.trim() === '' ? act.text : `${act.text}\n${draft}`
+        const done = await $.prompt.fill({ text, mode: 'replace', cursor: text.length })
+        if (!done.isFilled && done.refusal === 'no_composer') return $.prompt.submit({ text: act.text })
+        if (done.isFilled) $.ui.toast('✎ 已填入，補充後按 Enter 送出。')
+        return
+      }
       if (act.kind === 'hold') {
         const now = !(await read($, isHolding))
         await update($, isHolding, () => now)
@@ -95,7 +128,7 @@ export const register: Register = on => {
       if (act.kind === 'go') {
         await update($, isHolding, () => false)
         $.ui.status(statusText(false, await read($, isXHigh)))
-        return $.prompt.submit({ text: '按你建議執行。' })
+        return sendWithDraft('按你建議執行。')
       }
       if (act.kind === 'xhigh') {
         const now = !(await read($, isXHigh))
@@ -111,15 +144,22 @@ export const register: Register = on => {
         return
       }
       $.ui.toast('🫡 已收到您的情緒。')
-      return $.prompt.submit({ text: act.text })
+      return sendWithDraft(act.text)
+    }
+
+    const toggleOpen = async () => {
+      const now = !(await read($, isOpen))
+      await update($, isOpen, () => now)
+      await $.store.set('isOpen', now)
     }
 
     const header = (
       <Box flexDirection="row" gap={1} alignItems="center">
         <Text bold color="#1f7a8c">Vibe Coding Tactical Hand Signals</Text>
-        {holding ? <Text color="#c0392b">🤚 討論中</Text> : null}
-        {xhigh ? <Text color="#c0392b">☝️ xHigh</Text> : null}
-        <Button key="toggle" label={open ? '收起' : '展開'} variant="secondary" onPress={() => update($, isOpen, v => !v)} />
+        {holding ? <Button key="off-hold" label="🤚 討論中 ✕" variant="primary" onPress={() => press({ kind: 'hold' })} /> : null}
+        {xhigh ? <Button key="off-xhigh" label="☝️ xHigh ✕" variant="primary" onPress={() => press({ kind: 'xhigh' })} /> : null}
+        <Button key="toggle" label={open ? '收起' : '展開'} variant="secondary" onPress={toggleOpen} />
+        {open && e.surface === 'terminal' ? <Text dimColor>ctrl+x tab 後按 QWER／ASDF／ZXCV</Text> : null}
       </Box>
     )
     if (!open) return header
@@ -135,7 +175,8 @@ export const register: Register = on => {
               return (
                 <Box key={`c${i}`} width="25%" flexGrow={1} flexShrink={1} flexDirection="column" alignItems="center" justifyContent="space-between" borderStyle="round" borderColor={lit ? '#c0392b' : '#bbbbbb'} paddingY={0}>
                   {Svg !== undefined ? <Svg source={card(i)} alt={s.label} width={75} height={100} /> : null}
-                  <Button key={`s${i}`} label={s.label} variant={lit ? 'primary' : 'secondary'} onPress={() => press(s.act)} />
+                  <Button key={`s${i}`} label={s.label} hotkey={HOTKEYS[i]} variant={lit ? 'primary' : 'secondary'} onPress={() => press(s.act)} />
+                  <Text dimColor>{lit ? '● 開啟中' : HINT[s.act.kind]}</Text>
                 </Box>
               )
             })}

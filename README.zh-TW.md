@@ -34,7 +34,7 @@ claude plugin install vibe-coding-hand-signals --marketplace MrBruceKing/vibe-co
 | 3 | 換個提示詞試試 | 在輸入框填入開頭，你接著打 |
 | 4 | 開八個 subagent | 只填進輸入框，不會自己送出 |
 | 5 | 全部用 xHigh！ | **開關**：開著時每一步都用 `xhigh` 推理強度 |
-| 6 | 冒煙測試沒過 | 送出：找原因、修好、重跑測試 |
+| 6 | 冒煙測試沒過 | 填入輸入框，你貼上錯誤訊息再按 Enter |
 | 7 | 我靠你怎麼又忘了？ | 送出：重讀這場對話交代過的規則，然後照做 |
 | 8 | 給我重做！！ | 送出：換個做法整個重來 |
 | 9 | 你寫的這是啥？？ | 送出：用白話解釋剛剛做了什麼 |
@@ -47,7 +47,10 @@ claude plugin install vibe-coding-hand-signals --marketplace MrBruceKing/vibe-co
 ## 指令
 
 - `/signals off` 收掉整排，`/signals on` 叫回來。
-- 標題列的「收起／展開」只收合卡片。
+- 標題列的「收起／展開」只收合卡片，下次開 Claude Code 會記得。
+- 開關開著時，標題列會有紅色小鈕（🤚 討論中 ✕、☝️ xHigh ✕），卡片收起來也能一鍵關掉。
+- 終端機：按 ctrl+x tab 移到手勢列，按鍵對應卡片位置 **Q W E R／A S D F／Z X C V**。
+- 每張卡按鈕下面標明它會「直接送出」「填入」還是「開關」。你已經打的字不會被蓋掉：送出型會把草稿接在後面一起送，填入型會把台詞放在草稿前面。
 
 ## 在哪裡顯示
 

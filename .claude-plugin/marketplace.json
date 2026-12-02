@@ -1,5 +1,13 @@
 {
   "name": "vibe-coding-hand-signals",
-  "owner": { "name": "MrBruceKing" },
-  "plugins": [{ "name": "vibe-coding-hand-signals", "source": "./" }]
+  "owner": {
+    "name": "MrBruceKing"
+  },
+  "plugins": [
+    {
+      "name": "vibe-coding-hand-signals",
+      "source": "./"
+    }
+  ],
+  "description": "Vibe Coding Tactical Hand Signals: twelve meme cards above the Claude Code prompt."
 }

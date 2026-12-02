@@ -36,7 +36,7 @@ The card labels are in Traditional Chinese, like the meme they come from.
 | 3 | 換個提示詞試試 | Try another prompt | Puts a starter in the prompt box for you to finish |
 | 4 | 開八個 subagent | Spin up eight subagents | Puts the line in the prompt box (never sent on its own) |
 | 5 | 全部用 xHigh！ | Everything on xHigh! | **Switch.** While on, every model step asks for `xhigh` effort |
-| 6 | 冒煙測試沒過 | Smoke test failed | Sends: find the cause, fix it, rerun the tests |
+| 6 | 冒煙測試沒過 | Smoke test failed | Puts the line in the prompt box so you can paste the error, then Enter |
 | 7 | 我靠你怎麼又忘了？ | You forgot AGAIN? | Sends: reread the rules from this chat and apply them |
 | 8 | 給我重做！！ | Redo it!! | Sends: start over with another approach |
 | 9 | 你寫的這是啥？？ | What did you even write?? | Sends: explain what you did, in plain words |
@@ -44,12 +44,16 @@ The card labels are in Traditional Chinese, like the meme they come from.
 | 11 | 你個 $@%#&！！！ | You $@%#&!!! | Toast "emotion received 🫡", then sends a calm "stop and review" |
 | 12 | 什麼？我來維護？！ | Wait, *I* maintain this?! | Sends: write a maintenance guide I can follow |
 
-Switches that are on show a red border and appear in the status line.
+Switches that are on show a red border and appear in the status line. Each card says under its button whether it sends, fills the box, or is a switch.
+
+Anything you already typed is kept: a card that sends takes your draft along under its line, and a card that fills puts its line in front of your draft. So you can type "the login page" and press 給我重做！！.
 
 ## Commands
 
 - `/signals off` hides the band, `/signals on` brings it back.
-- The **收起 / 展開** button in the title row collapses or expands the cards.
+- The **收起 / 展開** button in the title row collapses or expands the cards. Your choice is remembered in the next session.
+- While a switch is on, a red chip in the title row (🤚 討論中 ✕, ☝️ xHigh ✕) turns it off, even with the cards collapsed.
+- In the terminal: press ctrl+x tab to focus the band, then the keys match the grid: **Q W E R / A S D F / Z X C V**.
 
 ## Where it shows
 
