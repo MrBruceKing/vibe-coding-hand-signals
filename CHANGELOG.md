@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (2026-12-02)
+
+- New card art: a realistic special-forces operator (helmet, balaclava, plate carrier) in a military field-manual style, replacing the cartoon soldier. Still original and AI-generated.
+
 ## 0.3.0 (2026-12-02)
 
 - Three languages: Traditional Chinese (default), English, Japanese. The 🌐 button in the title row or `/signals zh|en|ja` switches cards, hints, toasts and the lines sent; the choice is remembered.
