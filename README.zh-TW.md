@@ -7,6 +7,10 @@
 
 ![12 張戰術手勢](docs/signals.jpg)
 
+在 Claude 桌面 App 裡，就在輸入框正上方：
+
+![手勢列出現在 Claude 桌面 App 輸入框上方](docs/screenshot.png)
+
 ## 安裝
 
 在 Claude Code 終端機的輸入框打：

@@ -7,6 +7,10 @@ Press a card and it sends the line for you, or flips a switch that actually chan
 
 ![The twelve hand signals](docs/signals.jpg)
 
+In the Claude desktop app, right above the prompt box:
+
+![The band above the prompt in the Claude desktop app](docs/screenshot.png)
+
 ## Install
 
 At the prompt of a Claude Code terminal session:
