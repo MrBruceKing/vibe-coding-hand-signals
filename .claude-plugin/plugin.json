@@ -1,0 +1,11 @@
+{
+  "name": "vibe-coding-hand-signals",
+  "version": "0.1.0",
+  "description": "Vibe Coding Tactical Hand Signals: twelve meme cards above the Claude Code prompt. Each one sends a line or flips a real switch (discussion-only mode, xhigh effort, compact).",
+  "author": { "name": "MrBruceKing", "url": "https://github.com/MrBruceKing" },
+  "homepage": "https://github.com/MrBruceKing/vibe-coding-hand-signals",
+  "repository": "https://github.com/MrBruceKing/vibe-coding-hand-signals",
+  "license": "MIT",
+  "keywords": ["claude-code", "vibe-coding", "meme", "band", "fun"],
+  "types": "./types/index.d.ts"
+}

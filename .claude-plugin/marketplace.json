@@ -1,0 +1,5 @@
+{
+  "name": "vibe-coding-hand-signals",
+  "owner": { "name": "MrBruceKing" },
+  "plugins": [{ "name": "vibe-coding-hand-signals", "source": "./" }]
+}
