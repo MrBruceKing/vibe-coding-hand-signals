@@ -9,6 +9,8 @@ declare module 'claude-code' {
       isHolding: boolean
       /** 全部用 xHigh: every model step asks for xhigh effort. */
       isXHigh: boolean
+      /** Language of the cards, hints and lines sent: zh (Traditional Chinese), en, ja. */
+      lang: 'zh' | 'en' | 'ja'
     }
   }
 }

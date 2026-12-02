@@ -89,3 +89,22 @@ test('collapsing is remembered for the next session', async ($, on) => {
   expect((await ui.find({ type: 'Button', key: 's0' })) === undefined).toBe(true)
   await ui.unmount()
 })
+
+test('the language button switches cards and sent lines, and is remembered', async ($, on) => {
+  const sent: string[] = []
+  const kept = stubs(on)
+  on('prompt.submit', (_, e) => { sent.push(e.text); return { text: e.text } as any })
+  const ui = await $.ui.mount({ ...(BAND as any), surface: 'desktop' })
+  await ui.press({ key: 'lang' })
+  expect(kept.get('lang')).toBe('en')
+  expect((await ui.find({ type: 'Button', label: 'Redo it!!' })) !== undefined).toBe(true)
+  await ui.press({ key: 's7' })
+  await ui.press({ key: 'lang' })
+  expect(kept.get('lang')).toBe('ja')
+  await ui.press({ key: 's7' })
+  await ui.press({ key: 'lang' })
+  expect(kept.get('lang')).toBe('zh')
+  expect(sent[0]!.startsWith('Redo it!!')).toBe(true)
+  expect(sent[1]!.startsWith('やり直し！！')).toBe(true)
+  await ui.unmount()
+})

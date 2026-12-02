@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (2026-12-02)
+
+- Three languages: Traditional Chinese (default), English, Japanese. The 🌐 button in the title row or `/signals zh|en|ja` switches cards, hints, toasts and the lines sent; the choice is remembered.
+- Japanese README; all three READMEs link to each other.
+- The READMEs now show the original meme that inspired the plugin, with credit and a takedown note. The plugin's own card art is unchanged.
+
 ## 0.2.0 (2026-12-02)
 
 - Your draft is kept: a card that sends takes the draft along, a card that fills puts its line in front of it (it used to replace it).

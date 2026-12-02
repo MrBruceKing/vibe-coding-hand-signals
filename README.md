@@ -1,9 +1,15 @@
 # Vibe Coding Tactical Hand Signals
 
-**English** | [繁體中文](README.zh-TW.md)
+**English** | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md)
 
 Twelve hand-signal cards above your Claude Code prompt, for the moments every vibe coder knows: *"discuss first, don't touch the code"*, *"redo it!!"*, *"compact the context, now!!"*.
 Press a card and it sends the line for you, or flips a switch that actually changes what Claude does.
+
+It started with this meme, "Vibe Coding 常用戰術手勢" (Vibe Coding's most-used tactical hand signals), passed around online:
+
+<img src="docs/original-meme.jpg" alt="The original meme: Vibe Coding tactical hand signals" width="480">
+
+The cards in the plugin are redrawn, same jokes, new soldier:
 
 ![The twelve hand signals](docs/signals.jpg)
 
@@ -31,7 +37,7 @@ In the desktop app: click **+** next to the prompt box, then **Plugins**, **Add 
 
 ## The signals
 
-The card labels are in Traditional Chinese, like the meme they come from.
+The cards speak Traditional Chinese (the default, like the meme), English or Japanese. Press **🌐** in the title row to switch, or type `/signals en`, `/signals ja`, `/signals zh`. The lines each card sends switch with it, and your choice is remembered.
 
 | # | Card | Meaning | What it does |
 |---|---|---|---|
@@ -55,7 +61,8 @@ Anything you already typed is kept: a card that sends takes your draft along und
 ## Commands
 
 - `/signals off` hides the band, `/signals on` brings it back.
-- The **收起 / 展開** button in the title row collapses or expands the cards. Your choice is remembered in the next session.
+- `/signals en`, `/signals ja`, `/signals zh` (or the **🌐** button) switch the language.
+- The **收起 / 展開** (Collapse / Expand) button in the title row collapses or expands the cards. Your choice is remembered in the next session.
 - While a switch is on, a red chip in the title row (🤚 討論中 ✕, ☝️ xHigh ✕) turns it off, even with the cards collapsed.
 - In the terminal: press ctrl+x tab to focus the band, then the keys match the grid: **Q W E R / A S D F / Z X C V**.
 
@@ -74,7 +81,9 @@ The signals live in `SIGNALS` in [`hooks/register.tsx`](hooks/register.tsx). The
 
 ## Credits
 
-Inspired by the "Vibe Coding 常用戰術手勢" meme circulating online. The artwork in this repository is original and AI-generated; it does not reuse the meme's images.
+Inspired by the "Vibe Coding 常用戰術手勢" meme circulating online; its author is unknown to us. `docs/original-meme.jpg` is shown here only to credit where the idea came from and is not covered by this repository's license. If you made it, open an issue: we will add your name or take it down, as you prefer.
+
+The card artwork used by the plugin (`docs/signals.jpg`, `hooks/art.ts`) is original and AI-generated, and does not reuse the meme's images.
 
 ## License
 

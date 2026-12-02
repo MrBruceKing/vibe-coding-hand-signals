@@ -1,9 +1,15 @@
 # Vibe Coding 戰術手勢（Tactical Hand Signals）
 
-[English](README.md) | **繁體中文**
+[English](README.md) | **繁體中文** | [日本語](README.ja.md)
 
 在 Claude Code 輸入框上方放一排 12 張手勢卡，專門對付每個 vibe coder 都遇過的時刻：「先討論，不要動程式碼」「給我重做！！」「快，上下文壓縮一下！！」。
 按一下，它幫你送出那句話；有幾張是真的開關，會改變 Claude 的行為。
+
+一切從這張網路上流傳的迷因圖開始：
+
+<img src="docs/original-meme.jpg" alt="原版迷因圖：Vibe Coding 常用戰術手勢" width="480">
+
+外掛裡的卡片是重畫的：梗一樣，換了一位隊員。
 
 ![12 張戰術手勢](docs/signals.jpg)
 
@@ -46,11 +52,14 @@ claude plugin install vibe-coding-hand-signals --marketplace MrBruceKing/vibe-co
 | 11 | 你個 $@%#&！！！ | 跳出「已收到您的情緒 🫡」，再送出一句冷靜的「停下來檢討」 |
 | 12 | 什麼？我來維護？！ | 送出：寫一份看得懂的維護說明 |
 
+卡片有繁體中文（預設）、English、日本語三種語言。按標題列的 **🌐** 切換，或打 `/signals en`、`/signals ja`、`/signals zh`；卡片送出的句子跟著換，選擇會記住。
+
 開著的開關，卡片會變紅框，狀態列也會顯示。
 
 ## 指令
 
 - `/signals off` 收掉整排，`/signals on` 叫回來。
+- `/signals zh`、`/signals en`、`/signals ja`（或標題列 **🌐**）切換語言。
 - 標題列的「收起／展開」只收合卡片，下次開 Claude Code 會記得。
 - 開關開著時，標題列會有紅色小鈕（🤚 討論中 ✕、☝️ xHigh ✕），卡片收起來也能一鍵關掉。
 - 終端機：按 ctrl+x tab 移到手勢列，按鍵對應卡片位置 **Q W E R／A S D F／Z X C V**。
@@ -71,7 +80,9 @@ claude plugin test .
 
 ## 致謝
 
-靈感來自網路流傳的「Vibe Coding 常用戰術手勢」迷因圖。本 repo 的插圖為 AI 生成的原創圖，沒有使用原迷因圖。
+靈感來自網路流傳的「Vibe Coding 常用戰術手勢」迷因圖，原作者不詳。`docs/original-meme.jpg` 只用來說明靈感出處，不在本 repo 的授權範圍內。如果你是原作者，請開 issue：要掛名或撤下都照你的意思。
+
+外掛卡片用的插圖（`docs/signals.jpg`、`hooks/art.ts`）為 AI 生成的原創圖，沒有使用原迷因圖。
 
 ## 授權
 
